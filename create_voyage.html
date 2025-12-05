@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Voyage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> 
+        window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'orange-squash': ['Orange Squash', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': '#0C3458',
+                        'gold': '#A37B52',
+                        'cream': '#F9F4EA',
+                        'beige': '#E7D8B8',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+
+    <!-- PWA manifest & theme -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0C3458">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body class="bg-cream font-poppins">
+
+<div id="create-voyage-screen" class="flex flex-col h-screen">
+    <header id="header" class="bg-white shadow-sm px-8 py-5 flex-shrink-0">
+        <div class="flex items-center justify-between max-w-7xl mx-auto">
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-14">
+            <h1 class="text-navy text-2xl font-semibold">Create Voyage</h1>
+            <button id="back-button" class="bg-beige hover:bg-opacity-80 text-navy px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-3">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </button>
+        </div>
+    </header>
+    
+    <main id="main-content" class="flex-1 overflow-y-auto px-8 py-12">
+        <div class="max-w-3xl mx-auto">
+            <div id="ship-info-card" class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <div class="flex items-center gap-6 pb-6 border-b border-beige">
+                    <div class="w-20 h-20 bg-navy rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-ship text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-navy font-semibold text-xl mb-1">MV Ocean Explorer</h2>
+                        <p class="text-navy opacity-70 text-base">IMO: 1234567</p>
+                        <p class="text-navy opacity-70 text-base">Flag: Netherlands • 25,000 GT</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="voyage-form-card" class="bg-white rounded-xl shadow-lg p-10">
+                <h2 class="text-navy text-xl font-semibold mb-8">Voyage Details</h2>
+                
+                <form id="voyage-form" class="space-y-8">
+                    <div id="departure-date-field">
+                        <label class="block text-navy font-medium mb-3 text-base">Departure Date</label>
+                        <div class="relative">
+                            <input type="date" id="departure-date" class="w-full px-5 py-4 border-2 border-beige rounded-xl focus:outline-none focus:border-gold text-lg bg-white text-navy" required>
+                            <i class="fas fa-calendar-alt absolute right-5 top-1/2 transform -translate-y-1/2 text-navy opacity-50 text-xl pointer-events-none"></i>
+                        </div>
+                    </div>
+                    
+                    <div id="departure-port-field">
+                        <label class="block text-navy font-medium mb-3 text-base">Port of Departure</label>
+                        <div class="relative">
+                            <input type="text" id="departure-port" placeholder="Start typing port name..." class="w-full px-5 py-4 border-2 border-beige rounded-xl focus:outline-none focus:border-gold text-lg bg-white text-navy" required>
+                            <i class="fas fa-anchor absolute right-5 top-1/2 transform -translate-y-1/2 text-navy opacity-50 text-xl pointer-events-none"></i>
+                        </div>
+                        <div id="departure-suggestions" class="hidden mt-2 bg-white border-2 border-beige rounded-xl shadow-lg overflow-hidden">
+                            <div class="suggestion-item px-5 py-3 hover:bg-beige cursor-pointer text-navy transition-colors">Rotterdam, Netherlands</div>
+                            <div class="suggestion-item px-5 py-3 hover:bg-beige cursor-pointer text-navy transition-colors">Hamburg, Germany</div>
+                            <div class="suggestion-item px-5 py-3 hover:bg-beige cursor-pointer text-navy transition-colors">Antwerp, Belgium</div>
+                        </div>
+                    </div>
+                    
+                    <div id="destination-port-field">
+                        <label class="block text-navy font-medium mb-3 text-base">Port of Destination</label>
+                        <div class="relative">
+                            <input type="text" id="destination-port" placeholder="Start typing port name..." class="w-full px-5 py-4 border-2 border-beige rounded-xl focus:outline-none focus:border-gold text-lg bg-white text-navy" required>
+                            <i class="fas fa-map-marker-alt absolute right-5 top-1/2 transform -translate-y-1/2 text-navy opacity-50 text-xl pointer-events-none"></i>
+                        </div>
+                        <div id="destination-suggestions" class="hidden mt-2 bg-white border-2 border-beige rounded-xl shadow-lg overflow-hidden">
+                            <div class="suggestion-item px-5 py-3 hover:bg-beige cursor-pointer text-navy transition-colors">Singapore</div>
+                            <div class="suggestion-item px-5 py-3 hover:bg-beige cursor-pointer text-navy transition-colors">Shanghai, China</div>
+                            <div class="suggestion-item px-5 py-3 hover:bg-beige cursor-pointer text-navy transition-colors">Hong Kong</div>
+                        </div>
+                    </div>
+                    
+                    <div id="voyage-summary" class="bg-beige bg-opacity-40 rounded-xl p-6 border border-beige hidden">
+                        <h3 class="text-navy font-semibold mb-4 text-base">Voyage Summary</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-calendar text-gold"></i>
+                                <span class="text-navy" id="summary-date">-</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-route text-gold"></i>
+                                <span class="text-navy" id="summary-route">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="start-voyage-btn" class="w-full bg-gold hover:bg-opacity-90 text-white font-semibold py-5 px-8 rounded-xl text-xl transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02] flex items-center justify-center gap-3">
+                        <i class="fas fa-anchor"></i>
+                        Start Voyage
+                    </button>
+                </form>
+            </div>
+            
+            <div id="validation-error" class="hidden mt-6 bg-red-50 border-2 border-red-300 rounded-xl p-6">
+                <div class="flex items-start gap-4">
+                    <i class="fas fa-exclamation-triangle text-red-500 text-2xl flex-shrink-0 mt-1"></i>
+                    <div>
+                        <h3 class="text-red-700 font-semibold mb-1">Please complete all fields</h3>
+                        <p class="text-red-600 text-sm">All voyage details are required to proceed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+    const departureInput = document.getElementById('departure-port');
+    const destinationInput = document.getElementById('destination-port');
+    const departureSuggestions = document.getElementById('departure-suggestions');
+    const destinationSuggestions = document.getElementById('destination-suggestions');
+    const form = document.getElementById('voyage-form');
+    const validationError = document.getElementById('validation-error');
+    const voyageSummary = document.getElementById('voyage-summary');
+    const summaryDate = document.getElementById('summary-date');
+    const summaryRoute = document.getElementById('summary-route');
+    const dateInput = document.getElementById('departure-date');
+    
+    departureInput.addEventListener('focus', function() {
+        if (this.value.length > 0) {
+            departureSuggestions.classList.remove('hidden');
+        }
+    });
+    
+    departureInput.addEventListener('input', function() {
+        if (this.value.length > 0) {
+            departureSuggestions.classList.remove('hidden');
+        } else {
+            departureSuggestions.classList.add('hidden');
+        }
+        updateSummary();
+    });
+    
+    destinationInput.addEventListener('focus', function() {
+        if (this.value.length > 0) {
+            destinationSuggestions.classList.remove('hidden');
+        }
+    });
+    
+    destinationInput.addEventListener('input', function() {
+        if (this.value.length > 0) {
+            destinationSuggestions.classList.remove('hidden');
+        } else {
+            destinationSuggestions.classList.add('hidden');
+        }
+        updateSummary();
+    });
+    
+    dateInput.addEventListener('change', updateSummary);
+    
+    document.querySelectorAll('.suggestion-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const parent = this.parentElement;
+            if (parent.id === 'departure-suggestions') {
+                departureInput.value = this.textContent;
+                departureSuggestions.classList.add('hidden');
+            } else {
+                destinationInput.value = this.textContent;
+                destinationSuggestions.classList.add('hidden');
+            }
+            updateSummary();
+        });
+    });
+    
+    document.addEventListener('click', function(e) {
+        if (!departureInput.contains(e.target) && !departureSuggestions.contains(e.target)) {
+            departureSuggestions.classList.add('hidden');
+        }
+        if (!destinationInput.contains(e.target) && !destinationSuggestions.contains(e.target)) {
+            destinationSuggestions.classList.add('hidden');
+        }
+    });
+    
+    function updateSummary() {
+        const date = dateInput.value;
+        const departure = departureInput.value;
+        const destination = destinationInput.value;
+        
+        if (date || departure || destination) {
+            voyageSummary.classList.remove('hidden');
+            
+            if (date) {
+                const dateObj = new Date(date);
+                summaryDate.textContent = dateObj.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+            } else {
+                summaryDate.textContent = '-';
+            }
+            
+            if (departure && destination) {
+                summaryRoute.textContent = departure + ' → ' + destination;
+            } else if (departure) {
+                summaryRoute.textContent = departure + ' → ...';
+            } else if (destination) {
+                summaryRoute.textContent = '... → ' + destination;
+            } else {
+                summaryRoute.textContent = '-';
+            }
+        }
+    }
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const date = dateInput.value;
+        const departure = departureInput.value;
+        const destination = destinationInput.value;
+        
+        if (!date || !departure || !destination) {
+            validationError.classList.remove('hidden');
+            setTimeout(() => {
+                validationError.classList.add('hidden');
+            }, 4000);
+            return;
+        }
+        
+        validationError.classList.add('hidden');
+        
+    });
+    
+    document.getElementById('back-button').addEventListener('click', function() {
+        if (confirm('Are you sure you want to go back? Unsaved changes will be lost.')) {
+            window.history.back();
+        }
+    });
+    
+    document.getElementById('start-voyage-btn').addEventListener('click', () => {
+         window.location.href = 'voyage_dashboard.html';
+    });
+    
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+});
+</script>
+
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("service-worker.js")
+        .catch(err => {
+          console.error("Service worker registration failed:", err);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>

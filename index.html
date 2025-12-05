@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captain Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> 
+        window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'orange-squash': ['Orange Squash', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': '#0C3458',
+                        'gold': '#A37B52',
+                        'cream': '#F9F4EA',
+                        'beige': '#E7D8B8',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+
+    <!-- PWA manifest & theme -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0C3458">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body class="bg-cream font-poppins">
+
+<!-- Captain Login Screen -->
+<div id="captain-login" class="min-h-screen flex flex-col items-center justify-center px-8">
+    <div class="max-w-md w-full space-y-8">
+        <div class="text-center">
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-20 mx-auto mb-8">
+            <h1 class="text-navy text-xl font-semibold mb-12">Captain Login</h1>
+        </div>
+        
+        <div class="space-y-6">
+            <button id="login-digidentity" class="w-full bg-gold hover:bg-opacity-90 text-white font-medium py-4 px-6 rounded-lg text-base transition-colors">
+                Login with Digidentity
+            </button>
+            
+            <p class="text-navy text-sm text-center opacity-70">
+                Passwordless, secure, high-assurance login
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Device Selection Screen -->
+<div id="device-selection" class="min-h-screen flex flex-col items-center justify-center px-8 hidden">
+    <div class="max-w-md w-full space-y-8">
+        <div class="text-center">
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-20 mx-auto mb-8">
+            <h1 class="text-navy text-xl font-semibold mb-4">Choose Authentication Method</h1>
+        </div>
+        
+        <div class="space-y-4">
+            <button id="this-device" class="w-full bg-gold hover:bg-opacity-90 text-white font-medium py-4 px-6 rounded-lg text-base transition-colors flex items-center justify-center gap-3">
+                <i class="fas fa-tablet-alt"></i>
+                On this Device
+            </button>
+            
+            <button id="another-device" class="w-full bg-white border-2 border-gold text-gold hover:bg-gold hover:text-white font-medium py-4 px-6 rounded-lg text-base transition-colors flex items-center justify-center gap-3">
+                <i class="fas fa-qrcode"></i>
+                On another Device
+            </button>
+        </div>
+        
+        <button id="back-to-login" class="w-full text-navy text-sm underline mt-6">
+            ← Back to Login
+        </button>
+    </div>
+</div>
+
+<!-- QR Code Authentication Screen -->
+<div id="qr-auth" class="min-h-screen flex flex-col items-center justify-center px-8 hidden">
+    <div class="max-w-md w-full text-center space-y-8">
+        <div>
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-20 mx-auto mb-8">
+            <h1 class="text-navy text-xl font-semibold mb-4">Scan QR Code</h1>
+        </div>
+        
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <div class="w-48 h-48 bg-gray-100 mx-auto rounded-lg flex items-center justify-center mb-4">
+                <i class="fas fa-qrcode text-6xl text-gray-400"></i>
+            </div>
+            <p class="text-navy text-sm">Scan with your Digidentity app</p>
+            <div class="text-gold text-sm mt-2">
+                <span id="countdown">60</span>s remaining
+            </div>
+        </div>
+        
+        <button id="back-to-device" class="w-full text-navy text-sm underline">
+            ← Back to Device Selection
+        </button>
+    </div>
+</div>
+
+<!-- No Voyage Selected Screen -->
+<div id="no-voyage" class="min-h-screen bg-cream hidden">
+    <header id="header" class="bg-white shadow-sm px-8 py-4">
+        <div class="flex items-center justify-between">
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-12">
+            <h1 class="text-navy text-xl font-semibold">Voyage Overview</h1>
+            <div class="w-12"></div>
+        </div>
+    </header>
+    
+    <main class="px-8 py-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-navy text-lg font-semibold mb-6">Planned Voyages</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="border border-beige rounded-lg p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-navy font-medium">MV Ocean Star</h3>
+                            <p class="text-navy opacity-70 text-sm">Rotterdam → Singapore</p>
+                            <p class="text-navy opacity-70 text-sm">Departure: Dec 15, 2024</p>
+                        </div>
+                        <button id="start-voyage-btn" class="bg-gold text-white px-6 py-2 rounded-lg font-medium">
+                            Select Voyage
+                        </button>
+                    </div>
+                    
+                    <div class="border border-beige rounded-lg p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-navy font-medium">MV Baltic Explorer</h3>
+                            <p class="text-navy opacity-70 text-sm">Hamburg → New York</p>
+                            <p class="text-navy opacity-70 text-sm">Departure: Dec 22, 2024</p>
+                        </div>
+                        <button id="start-voyage-btn" class="bg-gold text-white px-6 py-2 rounded-lg font-medium">
+                            Select Voyage
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <button id="create-voyage-btn" class="bg-gold hover:bg-opacity-90 text-white font-medium py-6 px-8 rounded-lg text-lg transition-colors flex items-center justify-center gap-4">
+                    <i class="fas fa-plus"></i>
+                    Create New Voyage
+                </button>
+                
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<script>
+window.addEventListener('load', function() {
+    let currentScreen = 'captain-login';
+    let countdownInterval;
+    
+    function showScreen(screenId) {
+        document.querySelectorAll('[id$="-login"], [id$="-selection"], [id$="-auth"], [id$="-voyage"], [id$="-ship"], [id$="-voyage"]').forEach(screen => {
+            screen.classList.add('hidden');
+        });
+        document.getElementById(screenId).classList.remove('hidden');
+        currentScreen = screenId;
+    }
+    
+    function startCountdown() {
+        let time = 60;
+        const countdownEl = document.getElementById('countdown');
+        countdownInterval = setInterval(() => {
+            time--;
+            countdownEl.textContent = time;
+            if (time <= 0) {
+                time = 60;
+            }
+        }, 1000);
+    }
+        
+    document.getElementById('login-digidentity').addEventListener('click', () => {
+        showScreen('device-selection');
+    });
+    
+    document.getElementById('back-to-login').addEventListener('click', () => {
+        showScreen('captain-login');
+    });
+    
+    document.getElementById('this-device').addEventListener('click', () => {
+        setTimeout(() => {
+            showScreen('no-voyage');
+        }, 1000);
+    });
+    
+    document.getElementById('another-device').addEventListener('click', () => {
+        showScreen('qr-auth');
+        startCountdown();
+        setTimeout(() => {
+            if (countdownInterval) clearInterval(countdownInterval);
+            showScreen('no-voyage');
+        }, 3000);
+    });
+    
+    document.getElementById('back-to-device').addEventListener('click', () => {
+        if (countdownInterval) clearInterval(countdownInterval);
+        showScreen('device-selection');
+    });
+
+    document.getElementById('create-voyage-btn').addEventListener('click', () => {
+         window.location.href = 'select_ship.html';
+    });
+
+    document.getElementById('start-voyage-btn').addEventListener('click', () => {
+         window.location.href = 'voyage_dashboard.html';
+    });
+	
+});
+</script>
+
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("service-worker.js")
+        .catch(err => {
+          console.error("Service worker registration failed:", err);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>

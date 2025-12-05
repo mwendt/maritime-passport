@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> 
+        window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'orange-squash': ['Orange Squash', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': '#0C3458',
+                        'gold': '#A37B52',
+                        'cream': '#F9F4EA',
+                        'beige': '#E7D8B8',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+
+    <!-- PWA manifest & theme -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0C3458">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body class="bg-cream font-poppins">
+
+<!-- Voyage Dashboard Screen -->
+<div id="voyage-dashboard" class="min-h-screen bg-cream">
+    <header id="header" class="bg-white shadow-sm px-8 py-4">
+        <div class="flex items-center justify-between">
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-12">
+            <h1 class="text-navy text-xl font-semibold">Voyage Dashboard</h1>
+            <button onclick="history.back()" id="back-to-overview" class="bg-beige hover:bg-opacity-80 text-navy px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-3">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </button>
+        </div>
+    </header>
+    
+    <main id="main-dashboard" class="px-8 py-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Ship & Voyage Info Card -->
+            <div id="voyage-info-card" class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-navy rounded-lg flex items-center justify-center">
+                                <i class="fas fa-ship text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-navy text-xl font-semibold">MV Ocean Explorer</h2>
+                                <p class="text-navy opacity-70">IMO: 1234567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-beige bg-opacity-30 rounded-lg p-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-navy font-medium text-sm">Departure</p>
+                                    <p class="text-navy text-lg">Rotterdam</p>
+                                    <p class="text-navy opacity-70 text-sm">Dec 15, 2024</p>
+                                </div>
+                                <div>
+                                    <p class="text-navy font-medium text-sm">Destination</p>
+                                    <p class="text-navy text-lg">Singapore</p>
+                                    <p class="text-navy opacity-70 text-sm">Est. Dec 28, 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gold bg-opacity-10 rounded-lg p-6 text-center">
+                            <div class="text-4xl font-bold text-navy mb-2">
+                                <span id="crew-count">12</span>
+                            </div>
+                            <p class="text-navy font-medium">Crew Onboard</p>
+                            <p class="text-navy opacity-70 text-sm">Last updated: 2 min ago</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-beige bg-opacity-50 rounded-lg p-3">
+                                <div class="text-lg font-semibold text-navy">5</div>
+                                <div class="text-xs text-navy opacity-70">Deck</div>
+                            </div>
+                            <div class="bg-beige bg-opacity-50 rounded-lg p-3">
+                                <div class="text-lg font-semibold text-navy">4</div>
+                                <div class="text-xs text-navy opacity-70">Engine</div>
+                            </div>
+                            <div class="bg-beige bg-opacity-50 rounded-lg p-3">
+                                <div class="text-lg font-semibold text-navy">3</div>
+                                <div class="text-xs text-navy opacity-70">Other</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div id="quick-actions" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <button id="onboard-crew-btn" class="bg-gold hover:bg-opacity-90 text-white font-medium py-8 px-8 rounded-lg text-xl transition-colors flex items-center justify-center gap-4">
+                    <i class="fas fa-qrcode text-2xl"></i>
+                    <div class="text-left">
+                        <div>Onboard Crew</div>
+                        <div class="text-sm opacity-80">Generate QR Code</div>
+                    </div>
+                </button>
+                
+                <button id="crew-list-btn" class="bg-white border-2 border-gold text-gold hover:bg-gold hover:text-white font-medium py-8 px-8 rounded-lg text-xl transition-colors flex items-center justify-center gap-4">
+                    <i class="fas fa-users text-2xl"></i>
+                    <div class="text-left">
+                        <div>Crew List</div>
+                        <div class="text-sm opacity-80">View & Manage</div>
+                    </div>
+                </button>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div id="recent-activity" class="bg-white rounded-lg shadow-lg p-8">
+                <h3 class="text-navy text-lg font-semibold mb-6">Recent Activity</h3>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 bg-beige bg-opacity-30 rounded-lg">
+                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-plus text-white text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-navy font-medium">John Smith onboarded</p>
+                            <p class="text-navy opacity-70 text-sm">Chief Officer • 2 minutes ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 p-4 bg-beige bg-opacity-30 rounded-lg">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-certificate text-white text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-navy font-medium">Maria Rodriguez certificates verified</p>
+                            <p class="text-navy opacity-70 text-sm">Able Seaman • 15 minutes ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 p-4 bg-beige bg-opacity-30 rounded-lg">
+                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-plus text-white text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-navy font-medium">Ahmed Hassan onboarded</p>
+                            <p class="text-navy opacity-70 text-sm">Engineer • 1 hour ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Onboard Crew QR Code Screen -->
+<div id="onboard-qr" class="min-h-screen bg-cream hidden">
+    <header id="header" class="bg-white shadow-sm px-8 py-4">
+        <div class="flex items-center justify-between">
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-12">
+            <h1 class="text-navy text-xl font-semibold">Onboard Crew</h1>
+            <button id="back-to-overview" class="bg-beige hover:bg-opacity-80 text-navy px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-3">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </button>
+            <button id="back-to-dashboard" class="text-navy">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </header>
+    
+    <main class="px-8 py-8">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="bg-white rounded-lg shadow-lg p-12">
+                <h2 class="text-navy text-xl font-semibold mb-8">Scan to Join Ship</h2>
+                
+                <div class="w-64 h-64 bg-white border-4 border-gold rounded-lg mx-auto mb-8 flex items-center justify-center">
+                    <div class="w-56 h-56 bg-gray-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-qrcode text-8xl text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <p class="text-navy text-lg font-medium">Scan this code to join this ship</p>
+                    <p class="text-navy opacity-70">The Captain will confirm your identity</p>
+                    
+                    <div class="bg-beige bg-opacity-50 rounded-lg p-4 mt-6">
+                        <div class="flex items-center justify-center gap-2">
+                            <i class="fas fa-clock text-gold"></i>
+                            <span class="text-navy font-medium">Code expires in:</span>
+                            <span id="qr-countdown" class="text-gold font-bold text-lg">59</span>
+                            <span class="text-navy">seconds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="back-to-crew-list" class="mt-8 bg-white border-2 border-gold text-gold hover:bg-gold hover:text-white font-medium py-3 px-8 rounded-lg transition-colors">
+                Back to Crew List
+            </button>
+        </div>
+    </main>
+</div>
+
+<!-- Seafarer Confirmation Modal -->
+<div id="seafarer-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div id="modal-content" class="bg-white rounded-lg shadow-xl max-w-lg w-full mx-4">
+        <div class="p-8">
+            <h3 class="text-navy text-xl font-semibold mb-6 text-center">Confirm Seafarer</h3>
+            
+            <div class="flex items-center gap-6 mb-6">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Seafarer" class="w-20 h-20 rounded-full object-cover">
+                <div class="flex-1">
+                    <h4 class="text-navy text-lg font-semibold">John Smith</h4>
+                    <p class="text-navy opacity-70">British National</p>
+                    
+                    <div class="mt-3">
+                        <label class="block text-navy font-medium text-sm mb-2">Role/Rank</label>
+                        <select class="w-full px-3 py-2 border border-beige rounded-lg focus:outline-none focus:border-gold">
+                            <option>Chief Officer</option>
+                            <option>Second Officer</option>
+                            <option>Third Officer</option>
+                            <option>Able Seaman</option>
+                            <option>Ordinary Seaman</option>
+                            <option>Chief Engineer</option>
+                            <option>Second Engineer</option>
+                            <option>Cook</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="certificate-summary" class="bg-beige bg-opacity-30 rounded-lg p-4 mb-6">
+                <h5 class="text-navy font-medium mb-3">Certificate Summary</h5>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-navy text-sm">Certificate of Competency</span>
+                        <span class="text-green-600 text-sm font-medium">Valid</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex gap-4">
+                <button id="reject-seafarer" class="flex-1 bg-white border-2 border-red-500 text-red-500 hover:bg-red-500 hover:text-white font-medium py-3 px-6 rounded-lg transition-colors">
+                    Reject
+                </button>
+                <button id="confirm-onboard" class="flex-1 bg-gold hover:bg-opacity-90 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+                    Confirm Onboard
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Crew List Screen -->
+<div id="crew-list" class="min-h-screen bg-cream hidden">
+    <header id="header" class="bg-white shadow-sm px-8 py-4">
+        <div class="flex items-center justify-between">
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-12">
+            <h1 class="text-navy text-xl font-semibold">Crew List</h1>
+            <button id="back-to-overview" class="bg-beige hover:bg-opacity-80 text-navy px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-3">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </button>
+            
+            <button id="back-to-dashboard-from-list" class="bg-beige hover:bg-opacity-80 text-navy px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-3">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </button>
+        </div>
+    </header>
+    
+    <main class="px-8 py-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-navy text-lg font-semibold">Crew Members (12)</h2>
+                    
+                    <div class="flex gap-2">
+                        <button class="bg-gold text-white px-4 py-2 rounded-lg text-sm font-medium">All</button>
+                        <button class="bg-white border border-beige text-navy px-4 py-2 rounded-lg text-sm">Deck</button>
+                        <button class="bg-white border border-beige text-navy px-4 py-2 rounded-lg text-sm">Engine</button>
+                        <button class="bg-white border border-beige text-navy px-4 py-2 rounded-lg text-sm">Other</button>
+                    </div>
+                </div>
+                
+                <div id="crew-members" class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 bg-beige bg-opacity-30 rounded-lg">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="John Smith" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1">
+                            <h4 class="text-navy font-medium">John Smith</h4>
+                            <p class="text-navy opacity-70 text-sm">Chief Officer</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-navy opacity-70 text-sm">Onboard since</p>
+                            <p class="text-navy font-medium text-sm">Dec 15, 2024</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 p-4 bg-beige bg-opacity-30 rounded-lg">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="Maria Rodriguez" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1">
+                            <h4 class="text-navy font-medium">Maria Rodriguez</h4>
+                            <p class="text-navy opacity-70 text-sm">Able Seaman</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-navy opacity-70 text-sm">Onboard since</p>
+                            <p class="text-navy font-medium text-sm">Dec 15, 2024</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 p-4 bg-beige bg-opacity-30 rounded-lg">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="Ahmed Hassan" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1">
+                            <h4 class="text-navy font-medium">Ahmed Hassan</h4>
+                            <p class="text-navy opacity-70 text-sm">Chief Engineer</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-navy opacity-70 text-sm">Onboard since</p>
+                            <p class="text-navy font-medium text-sm">Dec 15, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <button id="onboard-new-crew" class="bg-gold hover:bg-opacity-90 text-white font-medium py-6 px-8 rounded-lg text-lg transition-colors flex items-center justify-center gap-4">
+                    <i class="fas fa-qrcode"></i>
+                    Onboard Crew
+                </button>
+                
+                <button id="discharge-crew-btn" class="bg-white border-2 border-red-500 text-red-500 hover:bg-red-500 hover:text-white font-medium py-6 px-8 rounded-lg text-lg transition-colors flex items-center justify-center gap-4">
+                    <i class="fas fa-user-minus"></i>
+                    Discharge Crew
+                </button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+    let currentScreen = 'voyage-dashboard';
+    let qrCountdownInterval;
+    
+    function showScreen(screenId) {
+        document.querySelectorAll('[id$="-dashboard"], [id$="-qr"], [id$="-list"]').forEach(screen => {
+            screen.classList.add('hidden');
+        });
+        document.getElementById(screenId).classList.remove('hidden');
+        currentScreen = screenId;
+    }
+    
+    
+    function startQRCountdown() {
+        let time = 60;
+        const countdownEl = document.getElementById('qr-countdown');
+        qrCountdownInterval = setInterval(() => {
+            time--;
+            countdownEl.textContent = time;
+            if (time <= 0) {
+                time = 60;
+            }
+        }, 1000);
+        
+        setTimeout(() => {
+            document.getElementById('seafarer-modal').classList.remove('hidden');
+        }, 3000);
+    }
+    
+    function stopQRCountdown() {
+        if (qrCountdownInterval) {
+            clearInterval(qrCountdownInterval);
+        }
+    }
+    
+    document.getElementById('onboard-crew-btn').addEventListener('click', () => {
+        showScreen('onboard-qr');
+        startQRCountdown();
+    });
+    
+    document.getElementById('crew-list-btn').addEventListener('click', () => {
+        showScreen('crew-list');
+    });
+    
+    document.getElementById('back-to-dashboard').addEventListener('click', () => {
+        stopQRCountdown();
+        showScreen('voyage-dashboard');
+    });
+    
+    document.getElementById('back-to-crew-list').addEventListener('click', () => {
+        stopQRCountdown();
+        showScreen('crew-list');
+    });
+    
+    document.getElementById('back-to-overview').addEventListener('click', () => {
+        showScreen('voyage-dashboard');
+    });
+
+    document.getElementById('back-to-dashboard-from-list').addEventListener('click', () => {
+        showScreen('voyage-dashboard');
+    });
+    
+    document.getElementById('onboard-new-crew').addEventListener('click', () => {
+        showScreen('onboard-qr');
+        startQRCountdown();
+    });
+    
+    document.getElementById('confirm-onboard').addEventListener('click', () => {
+        document.getElementById('seafarer-modal').classList.add('hidden');
+        stopQRCountdown();
+        showScreen('crew-list');
+        
+        const currentCount = parseInt(document.getElementById('crew-count').textContent);
+        document.getElementById('crew-count').textContent = currentCount + 1;
+    });
+    
+    document.getElementById('reject-seafarer').addEventListener('click', () => {
+        document.getElementById('seafarer-modal').classList.add('hidden');
+        showScreen('onboard-qr');
+    });
+
+    document.getElementById('discharge-crew-btn').addEventListener('click', () => {
+         window.location.href = 'discharge_seafarers.html';
+    });
+    
+});
+</script>
+
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("service-worker.js")
+        .catch(err => {
+          console.error("Service worker registration failed:", err);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>

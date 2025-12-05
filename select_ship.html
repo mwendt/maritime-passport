@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Ship</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> 
+        window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'orange-squash': ['Orange Squash', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': '#0C3458',
+                        'gold': '#A37B52',
+                        'cream': '#F9F4EA',
+                        'beige': '#E7D8B8',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+
+    <!-- PWA manifest & theme -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0C3458">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body class="bg-cream font-poppins">
+
+<!-- Select Ship Screen -->
+<div id="select-ship" class="h-[800px] bg-cream">
+    <header id="header" class="bg-white shadow-sm px-12 py-6">
+        <div class="flex items-center justify-between max-w-6xl mx-auto">
+            <img src="https://i.postimg.cc/Y9nF4QRw/TRANSPARENT-Maritime-Passport-final-logo-02.png" alt="Maritime Passport" class="h-14">
+            <h1 class="text-navy text-2xl font-semibold">Select Ship for Voyage</h1>
+            <button onclick="history.back()" id="back-to-overview" class="bg-beige hover:bg-opacity-80 text-navy px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-3">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </button>
+        </div>
+    </header>
+    
+    <main id="main-content" class="px-12 py-12">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-xl shadow-lg p-12">
+                <div class="text-center mb-12">
+                    <div class="w-20 h-20 bg-navy rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-ship text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-navy text-2xl font-semibold mb-4">Find Your Ship</h2>
+                    <p class="text-navy opacity-70 text-lg">Enter the IMO number to locate and select your vessel</p>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="max-w-2xl mx-auto">
+                        <label class="block text-navy font-semibold mb-4 text-lg">IMO Number</label>
+                        <div class="flex gap-4">
+                            <input 
+                                id="imo-input" 
+                                type="text" 
+                                placeholder="Enter 7-digit IMO number (e.g. 1234567)" 
+                                class="flex-1 px-6 py-4 border-2 border-beige rounded-xl focus:outline-none focus:border-gold text-xl text-center font-mono tracking-wider"
+                                maxlength="7"
+                            >
+                            <button id="find-ship" class="bg-gold hover:bg-opacity-90 text-white font-semibold py-4 px-8 rounded-xl text-lg transition-colors min-w-[160px]">
+                                <i class="fas fa-search mr-2"></i>
+                                Find Ship
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Ship Found Card -->
+                    <div id="ship-card" class="max-w-3xl mx-auto mt-12 hidden">
+                        <div class="bg-gradient-to-r from-beige to-cream border-2 border-gold rounded-xl p-8">
+                            <div class="flex items-center gap-6 mb-8">
+                                <div class="w-24 h-24 bg-navy rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-ship text-white text-3xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-navy font-bold text-2xl mb-2" id="ship-name">MV Ocean Explorer</h3>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fas fa-flag text-gold"></i>
+                                            <span class="text-navy font-medium">Flag:</span>
+                                            <span class="text-navy opacity-80" id="ship-flag">Netherlands</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <i class="fas fa-weight-hanging text-gold"></i>
+                                            <span class="text-navy font-medium">Tonnage:</span>
+                                            <span class="text-navy opacity-80" id="ship-tonnage">25,000 GT</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <i class="fas fa-hashtag text-gold"></i>
+                                            <span class="text-navy font-medium">IMO:</span>
+                                            <span class="text-navy opacity-80 font-mono" id="ship-imo">1234567</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <i class="fas fa-check-circle text-green-500"></i>
+                                            <span class="text-green-600 font-medium">Verified</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <button id="confirm-ship" class="flex-1 bg-gold hover:bg-opacity-90 text-white font-semibold py-4 px-8 rounded-xl text-xl transition-colors">
+                                    <i class="fas fa-check mr-3"></i>
+                                    Confirm Ship Selection
+                                </button>
+                                <button id="search-again" class="bg-white border-2 border-gold text-gold hover:bg-gold hover:text-white font-semibold py-4 px-6 rounded-xl transition-colors">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ship Not Found Error -->
+                    <div id="ship-error" class="max-w-2xl mx-auto mt-12 hidden">
+                        <div class="bg-red-50 border-2 border-red-200 rounded-xl p-8">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-exclamation-triangle text-red-500 text-2xl"></i>
+                                </div>
+                                <h3 class="text-red-700 font-semibold text-xl mb-2">Ship Not Found</h3>
+                                <p class="text-red-600 mb-6">The IMO number you entered could not be found in our database. Please verify the number and try again.</p>
+                                <button id="retry-search" class="bg-red-500 hover:bg-red-600 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+                                    Try Again
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div id="loading-state" class="max-w-2xl mx-auto mt-12 hidden">
+                        <div class="bg-white border-2 border-beige rounded-xl p-8">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gold bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-spinner fa-spin text-gold text-2xl"></i>
+                                </div>
+                                <h3 class="text-navy font-semibold text-xl mb-2">Searching...</h3>
+                                <p class="text-navy opacity-70">Looking up ship information in the maritime registry</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+    const imoInput = document.getElementById('imo-input');
+    const findShipBtn = document.getElementById('find-ship');
+    const shipCard = document.getElementById('ship-card');
+    const shipError = document.getElementById('ship-error');
+    const loadingState = document.getElementById('loading-state');
+    const confirmShipBtn = document.getElementById('confirm-ship');
+    const searchAgainBtn = document.getElementById('search-again');
+    const retrySearchBtn = document.getElementById('retry-search');
+    
+    function hideAllStates() {
+        shipCard.classList.add('hidden');
+        shipError.classList.add('hidden');
+        loadingState.classList.add('hidden');
+    }
+    
+    function showLoading() {
+        hideAllStates();
+        loadingState.classList.remove('hidden');
+    }
+    
+    function showShipFound(imo) {
+        hideAllStates();
+        
+        // Simulate ship data based on IMO
+        const shipData = {
+            '1234567': {
+                name: 'MV Ocean Explorer',
+                flag: 'Netherlands',
+                tonnage: '25,000 GT',
+                imo: '1234567'
+            },
+            '9876543': {
+                name: 'MV Baltic Star',
+                flag: 'Germany',
+                tonnage: '32,500 GT',
+                imo: '9876543'
+            },
+            '5555555': {
+                name: 'MV Nordic Wind',
+                flag: 'Norway',
+                tonnage: '18,750 GT',
+                imo: '5555555'
+            }
+        };
+        
+        const ship = shipData[imo] || {
+            name: 'MV Unknown Vessel',
+            flag: 'Unknown',
+            tonnage: 'Unknown',
+            imo: imo
+        };
+        
+        document.getElementById('ship-name').textContent = ship.name;
+        document.getElementById('ship-flag').textContent = ship.flag;
+        document.getElementById('ship-tonnage').textContent = ship.tonnage;
+        document.getElementById('ship-imo').textContent = ship.imo;
+        
+        shipCard.classList.remove('hidden');
+    }
+    
+    function showShipError() {
+        hideAllStates();
+        shipError.classList.remove('hidden');
+    }
+       
+    function searchShip() {
+        const imo = imoInput.value.trim();
+        
+        if (imo.length !== 7 || !/^\d{7}$/.test(imo)) {
+            showShipError();
+            return;
+        }
+        
+        showLoading();
+        
+        // Simulate API call delay
+        setTimeout(() => {
+            // Valid IMOs for demo
+            const validIMOs = ['1234567', '9876543', '5555555'];
+            
+            if (validIMOs.includes(imo)) {
+                showShipFound(imo);
+            } else {
+                showShipError();
+            }
+        }, 1500);
+    }
+    
+    // Event listeners
+    findShipBtn.addEventListener('click', searchShip);
+    
+    imoInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchShip();
+        }
+    });
+    
+    imoInput.addEventListener('input', function(e) {
+        // Only allow numbers
+        e.target.value = e.target.value.replace(/[^\d]/g, '');
+        
+        // Auto-search when 7 digits entered
+        if (e.target.value.length === 7) {
+            setTimeout(searchShip, 500);
+        } else {
+            hideAllStates();
+        }
+    });
+    
+   
+    searchAgainBtn.addEventListener('click', function() {
+        imoInput.value = '';
+        imoInput.focus();
+        hideAllStates();
+    });
+    
+    retrySearchBtn.addEventListener('click', function() {
+        imoInput.focus();
+        hideAllStates();
+    });
+
+    document.getElementById('confirm-ship').addEventListener('click', () => {
+         window.location.href = 'create_voyage.html';
+    });
+    
+    document.getElementById('back-to-overview').addEventListener('click', function() {
+        console.log('Navigate back to voyage overview');
+    });
+    
+    // Focus on input when page loads
+    imoInput.focus();
+});
+</script>
+
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("service-worker.js")
+        .catch(err => {
+          console.error("Service worker registration failed:", err);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>
